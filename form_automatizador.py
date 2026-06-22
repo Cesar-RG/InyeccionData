@@ -40,6 +40,18 @@ from faker import Faker
 # si un usuario hubiera completado el formulario manualmente.
 FORM_URL = "https://docs.google.com/forms/d/e/[TU_FORM_ID]/formResponse"
 
+# Si tu formulario tiene varias secciones/paginas, Google espera el
+# parametro pageHistory en el POST. Por ejemplo: pageHistory=0,1,2
+# para un formulario de 3 paginas. Sin este parametro, Google solo
+# procesa los campos de la primera pagina. Agrega pageHistory al
+# payload en generar_payload() si tu form es multi-seccion.
+#
+# ADVERTENCIA: Google Forms detecta y bloquea IPs que envian muchas
+# peticiones en poco tiempo. El script incluye jitter (1-3s) entre
+# envios y User-Agents rotativos para mitigarlo, pero si envias
+# cientos de iteraciones seguidas tu IP puede ser bloqueada
+# temporalmente. Espacia los envios o usa pocas iteraciones.
+
 # ─── Entry IDs ────────────────────────────────
 # Los entry IDs son identificadores unicos que Google Forms asigna
 # a cada campo del formulario. Se encuentran inspeccionando el trafico

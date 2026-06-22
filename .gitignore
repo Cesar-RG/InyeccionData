@@ -1,7 +1,7 @@
 # Entorno virtual
 .venv/
 
-# Archivo de configuración personal (contiene URLs y IDs reales)
+# Archivo de configuración personal
 main.py
 
 # Variables de entorno
@@ -15,9 +15,10 @@ debug_error_*.html
 __pycache__/
 *.pyc
 
-# Apuntes personales (no se suben al repo)
+# Apuntes personales	
 aprendizaje.md
 
-# Contexto para asistentes (no se sube al repo)
+# Archivos locales
+local/
 AGENTS.md
 .pytest_cache/
