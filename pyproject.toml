@@ -1,7 +1,7 @@
 [project]
-name = "inyecciondata"
+name = "form-automatizador"
 version = "0.1.0"
-description = "Educational tool to demonstrate HTTP POST automation with Google Forms using Python, requests and Faker"
+description = "Herramienta educativa para automatizar el envio de datos sinteticos a Formularios de Google mediante Python"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [

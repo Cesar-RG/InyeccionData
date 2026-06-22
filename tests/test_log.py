@@ -1,26 +1,26 @@
 import csv
 from pathlib import Path
 
-import inyector
+import form_automatizador
 
 
 class TestInitLog:
 
     def test_crea_archivo_si_no_existe(self, monkeypatch, tmp_path):
         log_path = tmp_path / "test_log.csv"
-        monkeypatch.setattr(inyector, "LOG_FILE", log_path)
+        monkeypatch.setattr(form_automatizador, "LOG_FILE", log_path)
         assert not log_path.exists()
 
-        inyector.init_log()
+        form_automatizador.init_log()
 
         assert log_path.exists()
         assert log_path.is_file()
 
     def test_escribe_encabezados(self, monkeypatch, tmp_path):
         log_path = tmp_path / "test_log.csv"
-        monkeypatch.setattr(inyector, "LOG_FILE", log_path)
+        monkeypatch.setattr(form_automatizador, "LOG_FILE", log_path)
 
-        inyector.init_log()
+        form_automatizador.init_log()
 
         with open(log_path, newline="", encoding="utf-8") as f:
             reader = csv.reader(f)
@@ -31,10 +31,10 @@ class TestInitLog:
 
     def test_no_sobrescribe_si_existe(self, monkeypatch, tmp_path):
         log_path = tmp_path / "test_log.csv"
-        monkeypatch.setattr(inyector, "LOG_FILE", log_path)
+        monkeypatch.setattr(form_automatizador, "LOG_FILE", log_path)
 
-        inyector.init_log()
-        inyector.init_log()
+        form_automatizador.init_log()
+        form_automatizador.init_log()
 
         with open(log_path, newline="", encoding="utf-8") as f:
             reader = csv.reader(f)
@@ -47,10 +47,10 @@ class TestLogResultado:
 
     def test_agrega_fila(self, monkeypatch, tmp_path):
         log_path = tmp_path / "test_log.csv"
-        monkeypatch.setattr(inyector, "LOG_FILE", log_path)
-        inyector.init_log()
+        monkeypatch.setattr(form_automatizador, "LOG_FILE", log_path)
+        form_automatizador.init_log()
 
-        inyector.log_resultado(1, "OK", "")
+        form_automatizador.log_resultado(1, "OK", "")
 
         with open(log_path, newline="", encoding="utf-8") as f:
             reader = csv.reader(f)
@@ -60,10 +60,10 @@ class TestLogResultado:
 
     def test_fila_tiene_cuatro_columnas(self, monkeypatch, tmp_path):
         log_path = tmp_path / "test_log.csv"
-        monkeypatch.setattr(inyector, "LOG_FILE", log_path)
-        inyector.init_log()
+        monkeypatch.setattr(form_automatizador, "LOG_FILE", log_path)
+        form_automatizador.init_log()
 
-        inyector.log_resultado(5, "ERROR", "HTTP 400")
+        form_automatizador.log_resultado(5, "ERROR", "HTTP 400")
 
         with open(log_path, newline="", encoding="utf-8") as f:
             reader = csv.reader(f)
@@ -73,10 +73,10 @@ class TestLogResultado:
 
     def test_fila_contiene_valores_correctos(self, monkeypatch, tmp_path):
         log_path = tmp_path / "test_log.csv"
-        monkeypatch.setattr(inyector, "LOG_FILE", log_path)
-        inyector.init_log()
+        monkeypatch.setattr(form_automatizador, "LOG_FILE", log_path)
+        form_automatizador.init_log()
 
-        inyector.log_resultado(3, "ERROR", "HTTP 500")
+        form_automatizador.log_resultado(3, "ERROR", "HTTP 500")
 
         with open(log_path, newline="", encoding="utf-8") as f:
             reader = csv.reader(f)
@@ -88,10 +88,10 @@ class TestLogResultado:
 
     def test_fecha_hora_iso(self, monkeypatch, tmp_path):
         log_path = tmp_path / "test_log.csv"
-        monkeypatch.setattr(inyector, "LOG_FILE", log_path)
-        inyector.init_log()
+        monkeypatch.setattr(form_automatizador, "LOG_FILE", log_path)
+        form_automatizador.init_log()
 
-        inyector.log_resultado(1, "OK", "")
+        form_automatizador.log_resultado(1, "OK", "")
 
         with open(log_path, newline="", encoding="utf-8") as f:
             reader = csv.reader(f)
@@ -103,11 +103,11 @@ class TestLogResultado:
 
     def test_multiples_filas(self, monkeypatch, tmp_path):
         log_path = tmp_path / "test_log.csv"
-        monkeypatch.setattr(inyector, "LOG_FILE", log_path)
-        inyector.init_log()
+        monkeypatch.setattr(form_automatizador, "LOG_FILE", log_path)
+        form_automatizador.init_log()
 
         for i in range(5):
-            inyector.log_resultado(i + 1, "OK", "")
+            form_automatizador.log_resultado(i + 1, "OK", "")
 
         with open(log_path, newline="", encoding="utf-8") as f:
             reader = csv.reader(f)

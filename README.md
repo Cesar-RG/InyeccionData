@@ -1,6 +1,6 @@
-# FormData Injector
+# Form Automatizador
 
-> **Herramienta educativa** que demuestra cómo automatizar el envío de datos a Formularios de Google mediante Python, utilizando `requests` y `Faker`.
+> **Herramienta educativa** que demuestra como automatizar el envio de datos sinteticos a Formularios de Google mediante Python, utilizando `requests` y `Faker`.
 
 **AVISO IMPORTANTE**
 
@@ -17,7 +17,7 @@
 
 ## ¿Qué hace?
 
-`inyector.py` genera datos sintéticos aleatorios y los envía mediante peticiones HTTP POST a un formulario de Google Forms, simulando el comportamiento de un usuario que completa y envía el formulario.
+`form_automatizador.py` genera datos sinteticos aleatorios y los envia mediante peticiones HTTP POST a un formulario de Google Forms, simulando el comportamiento de un usuario que completa y envia el formulario.
 
 **Características:**
 
@@ -40,8 +40,8 @@
 
 ```bash
 # Clonar el repositorio
-git clone https://github.com/doncesar/InyeccionData.git
-cd InyeccionData
+git clone https://github.com/Cesar-RG/form-automatizador.git
+cd form-automatizador
 
 # Instalar dependencias
 uv sync
@@ -54,7 +54,7 @@ uv sync
 3. Abre DevTools (F12) → pestaña "Red".
 4. Selecciona una opción en cada campo del formulario y observa las peticiones.
 5. Busca los parámetros `entry.XXXXXXXXX` en la petición.
-6. Edita `inyector.py` y reemplaza:
+6. Edita `form_automatizador.py` y reemplaza:
    - `[TU_FORM_ID]` con el ID de tu formulario
    - Los `entry.XXXXXXXXX` con los IDs reales de cada campo
    - Las opciones de ejemplo con las opciones reales de tu formulario
@@ -63,10 +63,10 @@ uv sync
 
 ```bash
 # 5 envíos (por defecto)
-uv run python inyector.py
+uv run python form_automatizador.py
 
 # 10 envíos
-uv run python inyector.py 10
+uv run python form_automatizador.py 10
 ```
 
 ### Salida esperada
@@ -116,16 +116,16 @@ uv run pytest tests/test_payload.py -v
 ## Estructura del proyecto
 
 ```
-InyeccionData/
-├── inyector.py         # Script principal (template educativo)
-├── pyproject.toml      # Configuracion del proyecto
-├── uv.lock             # Lock de dependencias
+form-automatizador/
+├── form_automatizador.py  # Script principal (template educativo)
+├── pyproject.toml         # Configuracion del proyecto
+├── uv.lock                # Lock de dependencias
 ├── tests/
 │   ├── __init__.py
-│   ├── conftest.py     # Fixtures compartidos
-│   ├── test_payload.py # Tests de generacion de payload
-│   └── test_log.py     # Tests de logging CSV
-├── ingesta_log.csv     # Log de resultados (se genera al ejecutar)
+│   ├── conftest.py        # Fixtures compartidos
+│   ├── test_payload.py    # Tests de generacion de payload
+│   └── test_log.py        # Tests de logging CSV
+├── ingesta_log.csv        # Log de resultados (se genera al ejecutar)
 ├── .gitignore
 ├── LICENSE
 └── README.md

@@ -3,14 +3,14 @@ import pytest
 
 @pytest.fixture(autouse=True)
 def entry_ids_unicos(monkeypatch):
-    monkeypatch.setattr("inyector.ENTRY_ID_EDAD", "entry.111111111")
-    monkeypatch.setattr("inyector.ENTRY_ID_COLOR", "entry.222222222")
-    monkeypatch.setattr("inyector.ENTRY_ID_FRECUENCIA", "entry.333333333")
-    monkeypatch.setattr("inyector.ENTRY_ID_SATISFACCION", "entry.444444444")
-    monkeypatch.setattr("inyector.ENTRY_ID_INTERESES", "entry.555555555")
-    monkeypatch.setattr("inyector.ENTRY_ID_CONTACTO", "entry.666666666")
-    monkeypatch.setattr("inyector.ENTRY_ID_RECOMENDACION", "entry.777777777")
-    monkeypatch.setattr("inyector.ENTRY_ID_COMENTARIO", "entry.888888888")
+    monkeypatch.setattr("form_automatizador.ENTRY_ID_EDAD", "entry.111111111")
+    monkeypatch.setattr("form_automatizador.ENTRY_ID_COLOR", "entry.222222222")
+    monkeypatch.setattr("form_automatizador.ENTRY_ID_FRECUENCIA", "entry.333333333")
+    monkeypatch.setattr("form_automatizador.ENTRY_ID_SATISFACCION", "entry.444444444")
+    monkeypatch.setattr("form_automatizador.ENTRY_ID_INTERESES", "entry.555555555")
+    monkeypatch.setattr("form_automatizador.ENTRY_ID_CONTACTO", "entry.666666666")
+    monkeypatch.setattr("form_automatizador.ENTRY_ID_RECOMENDACION", "entry.777777777")
+    monkeypatch.setattr("form_automatizador.ENTRY_ID_COMENTARIO", "entry.888888888")
 
 
 @pytest.fixture
