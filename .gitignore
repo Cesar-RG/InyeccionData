@@ -17,4 +17,7 @@ __pycache__/
 
 # Apuntes personales (no se suben al repo)
 aprendizaje.md
+
+# Contexto para asistentes (no se sube al repo)
+AGENTS.md
 .pytest_cache/
