@@ -1,0 +1,10 @@
+[project]
+name = "inyecciondata"
+version = "0.1.0"
+description = "Educational tool to demonstrate HTTP POST automation with Google Forms using Python, requests and Faker"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "faker>=40.23.0",
+    "requests>=2.32.0",
+]

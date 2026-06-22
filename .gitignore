@@ -1,0 +1,16 @@
+# Entorno virtual
+.venv/
+
+# Archivo de configuración personal (contiene URLs y IDs reales)
+main.py
+
+# Variables de entorno
+.env
+
+# Logs y archivos de debug generados en ejecución
+ingesta_log.csv
+debug_error_*.html
+
+# Cache de Python
+__pycache__/
+*.pyc
