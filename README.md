@@ -27,6 +27,7 @@
 - Jitter aleatorio entre envíos para simular comportamiento humano
 - Logging de resultados en archivo CSV
 - Acepta número de iteraciones como argumento CLI
+- Suite de tests con pytest (21 tests)
 
 ---
 
@@ -95,16 +96,39 @@ Los resultados se guardan en `ingesta_log.csv`.
 
 ---
 
+## Tests
+
+El proyecto incluye una suite de tests con pytest que verifica:
+
+- **Generacion de payload**: valores dentro de opciones validas, tipos correctos, cantidad de checkboxes (1-3 items), sin duplicados
+- **Logging**: creacion de archivo CSV, escritura de encabezados y filas
+
+```bash
+# Ejecutar todos los tests
+uv run pytest tests/ -v
+
+# Ejecutar tests especificos
+uv run pytest tests/test_payload.py -v
+```
+
+---
+
 ## Estructura del proyecto
 
 ```
 InyeccionData/
-├── inyector.py       # Script principal (template educativo)
-├── pyproject.toml    # Configuración del proyecto
-├── uv.lock           # Lock de dependencias
-├── ingesta_log.csv   # Log de resultados (se genera al ejecutar)
-├── LICENSE           # Licencia MIT
-└── README.md         # Este archivo
+├── inyector.py         # Script principal (template educativo)
+├── pyproject.toml      # Configuracion del proyecto
+├── uv.lock             # Lock de dependencias
+├── tests/
+│   ├── __init__.py
+│   ├── conftest.py     # Fixtures compartidos
+│   ├── test_payload.py # Tests de generacion de payload
+│   └── test_log.py     # Tests de logging CSV
+├── ingesta_log.csv     # Log de resultados (se genera al ejecutar)
+├── .gitignore
+├── LICENSE
+└── README.md
 ```
 
 ---
