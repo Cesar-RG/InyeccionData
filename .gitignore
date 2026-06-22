@@ -14,3 +14,4 @@ debug_error_*.html
 # Cache de Python
 __pycache__/
 *.pyc
+.pytest_cache/
