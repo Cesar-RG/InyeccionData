@@ -14,4 +14,7 @@ debug_error_*.html
 # Cache de Python
 __pycache__/
 *.pyc
+
+# Apuntes personales (no se suben al repo)
+aprendizaje.md
 .pytest_cache/
