@@ -2,7 +2,7 @@
 .venv/
 
 # Archivo de configuración personal
-main.py
+local/main.py
 
 # Variables de entorno
 .env
@@ -22,3 +22,6 @@ aprendizaje.md
 local/
 AGENTS.md
 .pytest_cache/
+
+# Output de la skill graphify
+graphify-out/
